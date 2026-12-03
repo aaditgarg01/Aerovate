@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+.env*
+!.env.example
+*.local
+.vercel/
+
+# Keep a single application at the repository root.
+/Aerovate/

@@ -1,0 +1,194 @@
+/* Team Formation: a table-style form (label | field) on Aerovate's dark navy surfaces. */
+
+.team-formation-section .section-copy { margin-bottom: 32px; }
+
+.tf-card {
+  --tf-line: #ffffff40;
+  --tf-bad: #ff8d7a;
+  --tf-good: #6fe3b4;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.tf-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font: 600 15px var(--font-heading);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--color-highlight);
+  text-align: center;
+}
+
+.tf-instructions {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--tf-line);
+}
+
+.tf-instructions-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font: 600 13px var(--font-heading);
+  color: var(--color-text);
+}
+
+.tf-instructions ul {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tf-instructions li::marker { color: var(--color-muted); }
+
+.tf-table { border: 1px solid var(--tf-line); }
+
+.tf-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 32%) 1fr;
+  border-bottom: 1px solid var(--tf-line);
+}
+
+.tf-label {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-right: 1px solid var(--tf-line);
+  font: 600 12.5px var(--font-body);
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.tf-value {
+  position: relative;
+  min-width: 0;
+  padding: 4px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tf-input-row { display: flex; align-items: center; gap: 12px; }
+
+.tf-input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: 400 13px var(--font-body);
+}
+
+.tf-input::placeholder { color: #ffffff7a; }
+.tf-input:focus-visible { outline: none; }
+.tf-value:focus-within { background: #ffffff08; }
+
+/* Inline status, shown to the right of the field */
+.tf-status { flex-shrink: 0; font: 500 11.5px var(--font-body); white-space: nowrap; }
+.tf-status--checking { color: var(--color-muted); }
+.tf-status--taken { color: var(--tf-bad); }
+.tf-status--available { color: var(--tf-good); }
+
+.tf-error { margin: 0 0 8px; font-size: 11.5px; color: var(--tf-bad); }
+
+.tf-duplicate { margin: 0; padding: 12px 20px; border-bottom: 1px solid var(--tf-line); font-size: 11.5px; color: var(--tf-bad); }
+
+/* Custom select */
+.tf-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tf-select-trigger.is-placeholder { color: #ffffff7a; }
+.tf-chevron { transition: transform .2s ease; }
+.tf-chevron.is-open { transform: rotate(180deg); }
+
+.tf-select-list {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #0f1c2b;
+  border: 1px solid var(--tf-line);
+  box-shadow: 0 16px 36px #00000066;
+}
+
+.tf-select-list li {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--tf-line);
+  font: 600 12px var(--font-body);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.tf-select-list li:last-child { border-bottom: 0; }
+.tf-select-list li:hover { background: #ffffff10; }
+.tf-select-list li.is-selected { color: var(--color-highlight); }
+
+/* Confirmation row */
+.tf-confirm { padding: 16px 20px; }
+
+.tf-confirm-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font: 500 13px/1.5 var(--font-body);
+  color: var(--color-text);
+}
+
+.tf-confirm-label input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--color-highlight);
+  cursor: pointer;
+}
+
+.tf-confirm .tf-error { margin: 8px 0 0; }
+
+/* Footer / submit */
+.tf-footer { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 16px; }
+.tf-submit { gap: 12px; padding-inline: 28px; }
+.tf-submit-error { align-self: stretch; margin: 0; text-align: right; }
+.tf-success { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--font-body); color: var(--tf-good); }
+.tf-spin { animation: tf-spin 0.9s linear infinite; }
+
+@keyframes tf-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-spin { animation: none; }
+  .tf-chevron { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .tf-card { padding: 16px; }
+  .tf-row { grid-template-columns: 1fr; }
+  .tf-label { padding: 14px 16px 0; border-right: 0; }
+  .tf-value { padding: 2px 16px 4px; }
+  .tf-input-row { flex-wrap: wrap; gap: 0 12px; }
+  .tf-status { white-space: normal; padding-bottom: 8px; }
+  .tf-duplicate, .tf-confirm { padding-inline: 16px; }
+}
